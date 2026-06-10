@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Akshara 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ffe6f0,#fff7f9,#fef4ff);
+height:100vh;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.active{
+display:flex;
+flex-direction:column;
+}
+
+h1{
+font-size:3rem;
+color:#ff4f81;
+text-shadow:0 0 20px rgba(255,79,129,.4);
+}
+
+.fancy{
+font-family:'Great Vibes',cursive;
+font-size:4rem;
+background:linear-gradient(45deg,#ff4f81,#ff8fb3);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+p{
+max-width:700px;
+font-size:1.2rem;
+line-height:1.8;
+color:#444;
+margin-top:20px;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ff4f81,#ff7ca8);
+color:white;
+font-size:1.1rem;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(255,79,129,.4);
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-5px) scale(1.05);
+}
+
+.gift{
+font-size:120px;
+animation:float 2s infinite ease-in-out;
+filter:drop-shadow(0 0 25px #ff7ca8);
+}
+
+@keyframes float{
+50%{transform:translateY(-15px);}
+}
+
+.quiz-box{
+background:rgba(255,255,255,.8);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:25px;
+max-width:700px;
+box-shadow:0 15px 40px rgba(0,0,0,.1);
+}
+
+.option{
+display:block;
+margin:12px auto;
+padding:12px;
+width:100%;
+max-width:450px;
+border-radius:15px;
+background:white;
+cursor:pointer;
+transition:.3s;
+border:2px solid transparent;
+}
+
+.option:hover{
+border-color:#ff4f81;
+transform:scale(1.03);
+}
+
+.response{
+margin-top:20px;
+font-weight:600;
+color:#ff4f81;
+}
+
+.progress{
+font-size:1.4rem;
+margin-top:20px;
+font-weight:bold;
+color:#ff4f81;
+}
+
+.final{
+font-family:'Great Vibes',cursive;
+font-size:5rem;
+margin-bottom:20px;
+}
+
+.floating{
+position:absolute;
+font-size:25px;
+animation:fall linear infinite;
+opacity:.8;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+#confetti{
+position:fixed;
+inset:0;
+pointer-events:none;
+}
+
+.typewriter{
+overflow:hidden;
+border-right:3px solid #ff4f81;
+white-space:pre-line;
+animation:typing 5s steps(80,end);
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+<h1>✨ Someone Special Has A Birthday Today ✨</h1>
+<div class="gift">🎁</div>
+<button onclick="openGift()">Open Your Gift</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+<h1 class="fancy">Hey Birthday Girl...</h1>
+
+<p class="typewriter">
+Before cake,
+
+gifts,
+
+and birthday wishes...
+
+I made something just for you. 🌸
+</p>
+
+<button onclick="nextScreen(3)">Continue →</button>
+</div>
+
+<!-- SCREEN 3 QUIZ -->
+<div class="screen" id="s3">
+<div class="quiz-box">
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+<div class="response" id="response"></div>
+
+<button id="nextBtn" style="display:none;">Next →</button>
+
+</div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+
+<h1 class="fancy">Dear Akshara 🌸</h1>
+
+<p>
+Life gives us many people,<br><br>
+
+but only a few become memories.<br><br>
+
+Thank you for being one of my favorite memories.<br><br>
+
+Stay happy.<br>
+Stay crazy.<br>
+Stay you.<br><br>
+
+Happy Birthday 🌸🎂✨
+</p>
+
+<button onclick="nextScreen(5)">💖 One Last Surprise</button>
+
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="s5">
+
+<div class="final">
+🎉 HAPPY BIRTHDAY AKSHARA 🎉
+</div>
+
+<p>
+May your day be filled with happiness,
+laughter and unforgettable memories.
+<br><br>
+🌸✨🎂
+</p>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+q:"If you weren't a human, what would you prefer to be?",
+options:[
+"A Painting 🎨",
+"A Butterfly 🦋",
+"Apsara Pencil ✏️",
+"A Panda 🐼"
+],
+correct:2,
+response:"Of course! Apsara Pencil hi banna tha... permanent impression jo chhodna hai. 😂"
+},
+
+{
+q:"Aisa kaun hai jise main tumse zyada message karta hoon? 💬",
+options:[
+"Pata nahi 🤔",
+"Matashree 👑",
+"Apne aap ko 🤳",
+"Koi nahi 😌"
+],
+correct:1,
+response:"Congratulations! Tum officially second position par ho. 😂"
+},
+
+{
+q:"Agar tum ek din ke liye invisible ho jao to sabse pehle kya karogi? 👀",
+options:[
+"Gossip sunungi",
+"Sabko daraungi",
+"Fridge raid karungi",
+"Sab kuch 😌"
+],
+correct:3,
+response:"Honesty level 100%. Criminal record pending. 🤣"
+},
+
+{
+q:"Aaj kaun Birthday Queen hai? 👑",
+options:[
+"Tum",
+"Tum hi",
+"Obviously tum",
+"Ye bhi koi puchne wali baat hai"
+],
+correct:null,
+response:"🎉 Birthday Queen Mode Activated 🎉<br><br>Loading Happiness...<br><br>██████████ 100%"
+}
+
+];
+
+let current=0;
+
+function openGift(){
+nextScreen(2);
+createConfetti();
+}
+
+function nextScreen(num){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById('s'+num).classList.add('active');
+
+if(num===3){
+loadQuestion();
+}
+
+if(num===5){
+setInterval(createConfetti,500);
+}
+}
+
+function loadQuestion(){
+
+let q=quiz[current];
+
+document.getElementById('question').innerHTML=q.q;
+
+let html='';
+
+q.options.forEach((opt,index)=>{
+html+=`<div class="option" onclick="answer(${index})">${opt}</div>`;
+});
+
+document.getElementById('options').innerHTML=html;
+
+document.getElementById('response').innerHTML='';
+document.getElementById('nextBtn').style.display='none';
+}
+
+function answer(index){
+
+let q=quiz[current];
+
+document.getElementById('response').innerHTML=q.response;
+
+document.getElementById('nextBtn').style.display='inline-block';
+
+document.getElementById('nextBtn').onclick=()=>{
+
+current++;
+
+if(current<quiz.length){
+loadQuestion();
+}else{
+nextScreen(4);
+}
+
+};
+}
+
+function createFlowers(){
+
+let flower=document.createElement('div');
+
+flower.className='floating';
+
+flower.innerHTML=['🌸','✨','💖','🌺'][Math.floor(Math.random()*4)];
+
+flower.style.left=Math.random()*100+'vw';
+
+flower.style.animationDuration=(5+Math.random()*5)+'s';
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},10000);
+
+}
+
+setInterval(createFlowers,400);
+
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function createConfetti(){
+
+for(let i=0;i<120;i++){
+
+pieces.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+2,
+dy:Math.random()*5+2
+
+});
+
+}
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#ff4f81";
+
+pieces.forEach(p=>{
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+
+p.y+=p.dy;
+
+if(p.y>canvas.height)p.y=0;
+
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
